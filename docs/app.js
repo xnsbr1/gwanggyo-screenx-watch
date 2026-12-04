@@ -2,7 +2,7 @@ const byId = (id) => document.getElementById(id);
 const refresh = byId("refresh");
 const refreshRate = byId("refresh-rate");
 const seatRound = byId("seat-round");
-const bookingBase = "https://cgv.co.kr/cnm/movieBook/cinema?siteNm=%EA%B4%91%EA%B5%90&siteNo=0257";
+const bookingBase = "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&siteNm=%EA%B4%91%EA%B5%90&siteNo=0257";
 const watchedDays = ["2026-12-20", "2026-12-22", "2026-12-27", "2026-12-29"];
 let lastStatus;
 let refreshTimer;
@@ -112,7 +112,7 @@ function render(data) {
     link.href = bookingFor(day);
     link.target = "_blank";
     link.rel = "noopener";
-    link.textContent = "CGV 광교 예매";
+    link.textContent = "광교 · 둠스데이 예매";
     item.append(link);
     return item;
   }));
