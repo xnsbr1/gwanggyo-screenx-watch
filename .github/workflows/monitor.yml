@@ -18,7 +18,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check public timetable
-        run: python3 monitor.py
+        env:
+          CHECK_INTERVAL_MINUTES: ${{ vars.CHECK_INTERVAL_MINUTES }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            python3 monitor.py --scheduled
+          else
+            python3 monitor.py
+          fi
       - name: Save status
         run: |
           if git diff --quiet -- docs/status.json; then exit 0; fi

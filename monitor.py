@@ -96,10 +96,19 @@ def main():
     parser.add_argument("--html", type=Path)
     parser.add_argument("--state", type=Path, default=STATE)
     parser.add_argument("--now")
+    parser.add_argument("--scheduled", action="store_true")
     args = parser.parse_args()
     now = datetime.fromisoformat(args.now).astimezone(SEOUL) if args.now else datetime.now(SEOUL)
     state = json.loads(args.state.read_text()) if args.state.exists() else {"dates": {}}
     checked = now.isoformat(timespec="seconds")
+    value = os.getenv("CHECK_INTERVAL_MINUTES", "")
+    interval = int(value) if value in {"5", "10", "15", "30", "60"} else 5
+    previous = state.get("checked")
+    if args.scheduled and previous:
+        # The workflow ticks every five minutes. Allow small scheduling drift.
+        elapsed = (now - datetime.fromisoformat(previous)).total_seconds()
+        if elapsed < (interval - 1) * 60:
+            return
     new_dates = []
     success = True
     try:
@@ -111,19 +120,23 @@ def main():
                 entry = {
                     "first_seen": checked,
                     "baseline": not bool(state.get("last_success")),
-                    "booking": BOOKING + "&" + urlencode({"scnYmd": day.replace("-", ""), "siteNm": "광교"}),
                 }
                 state["dates"][day] = entry
                 if not entry["baseline"]:
                     new_dates.append(day)
             entry["times"] = times
+            entry["booking"] = BOOKING + "&" + urlencode(
+                {"scnYmd": day.replace("-", ""), "siteNm": "광교", "siteNo": "0257"}
+            )
         state["last_success"] = checked
         state["source_updated"] = updated
         state["coverage"] = coverage
+        state["current_dates"] = sorted(dates)
     except (ValueError, OSError) as error:
         print(f"공개 시간표 조회 실패: {error}", file=sys.stderr)
         success = False
     state["checked"] = checked
+    state["interval_minutes"] = interval
     state["ok"] = success
     args.state.parent.mkdir(parents=True, exist_ok=True)
     temp = args.state.with_suffix(".tmp")
