@@ -6,6 +6,12 @@ on:
   schedule:
     - cron: '2,7,12,17,22,27,32,37,42,47,52,57 * * * *'
   workflow_dispatch:
+    inputs:
+      interval:
+        description: 백그라운드 조회 주기 (분)
+        type: choice
+        default: 유지
+        options: ['유지', '5', '10', '15', '30', '60']
 
 permissions:
   contents: write
@@ -22,6 +28,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check public timetable
         env:
+          SELECTED_INTERVAL: ${{ inputs.interval }}
           CHECK_INTERVAL_MINUTES: ${{ vars.CHECK_INTERVAL_MINUTES }}
           EVENT_NAME: ${{ github.event_name }}
         run: |

@@ -101,7 +101,10 @@ def main():
     now = datetime.fromisoformat(args.now).astimezone(SEOUL) if args.now else datetime.now(SEOUL)
     state = json.loads(args.state.read_text()) if args.state.exists() else {"dates": {}}
     checked = now.isoformat(timespec="seconds")
-    value = os.getenv("CHECK_INTERVAL_MINUTES", "")
+    chosen = os.getenv("SELECTED_INTERVAL", "")
+    if chosen in {"5", "10", "15", "30", "60"}:
+        state["configured_interval"] = chosen
+    value = state.get("configured_interval") or os.getenv("CHECK_INTERVAL_MINUTES", "")
     interval = int(value) if value in {"5", "10", "15", "30", "60"} else 5
     previous = state.get("checked")
     if args.scheduled and previous:
