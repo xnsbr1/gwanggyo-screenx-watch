@@ -1,7 +1,10 @@
 name: SCREENX timetable
 on:
+  push:
+    branches: [main]
+    paths: ['monitor.py', 'notify.cjs', '.github/workflows/monitor.yml']
   schedule:
-    - cron: '2-57/5 * * * *'
+    - cron: '2,7,12,17,22,27,32,37,42,47,52,57 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -27,7 +30,20 @@ jobs:
           else
             python3 monitor.py
           fi
+      - name: Check for pending phone notifications
+        id: pending
+        env:
+          PHONE_PUSH: ${{ secrets.SCREENX_PHONE_PUSH }}
+        run: node notify.cjs
+      - name: Send pending notifications
+        if: steps.pending.outputs.send == 'yes'
+        env:
+          PHONE_PUSH: ${{ secrets.SCREENX_PHONE_PUSH }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/screenx" --ignore-scripts --no-audit --no-fund web-push@3.6.7
+          NODE_PATH="$RUNNER_TEMP/screenx/node_modules" node notify.cjs --send
       - name: Save status
+        if: always()
         run: |
           if git diff --quiet -- docs/status.json; then exit 0; fi
           git config user.name 'github-actions[bot]'

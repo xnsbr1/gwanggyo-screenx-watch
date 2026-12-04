@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101214">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="phone.js" defer></script>
   <title>광교 SCREENX 예매 현황</title>
   <link rel="stylesheet" href="style.css?v=booking-status">
   <script src="app.js?v=doomsday" defer></script>
@@ -39,6 +41,13 @@
         <p class="source">저장소 변수 CHECK_INTERVAL_MINUTES에 5, 10, 15, 30, 60 중 하나를 입력하면 돼요. 기본값은 5분이에요.</p>
         <p><a href="https://chatgpt.com/schedules">휴대폰 알림 관리</a></p>
         <p class="source">새 관람일 알림은 ChatGPT의 ‘광교 SCREENX 추가 예매’에서 보내요. iPhone에서 ChatGPT 푸시 알림을 허용해 주세요.</p>
+        <h3>사이트 직접 푸시 · 개인용</h3>
+        <p>아이폰 Safari의 공유 메뉴에서 홈 화면에 추가한 뒤, 홈 화면 아이콘으로 열어 주세요. 이 저장소는 휴대폰 한 대의 구독을 지원해요.</p>
+        <button id="push-setup" type="button">이 기기 알림 연결</button>
+        <p id="push-message" role="status"></p>
+        <button id="push-copy" type="button" hidden>비공개 연결값 복사</button>
+        <p><a href="https://github.com/xnsbr1/gwanggyo-screenx-watch/settings/secrets/actions/new" target="_blank" rel="noopener">GitHub에 비공개 연결값 저장</a></p>
+        <p class="source">복사한 값을 저장소 Secret인 SCREENX_PHONE_PUSH에 저장하면 연결돼요. 채팅이나 공개 파일에 붙여넣지 마세요. 새 날짜를 발견하면 잠금 화면에서도 알림을 받을 수 있어요.</p>
       </details>
       <dl>
         <dt>마지막 조회</dt><dd id="checked">—</dd>
