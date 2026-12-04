@@ -1,0 +1,26 @@
+name: Test phone notification
+on: workflow_dispatch
+permissions: {}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Install Web Push
+        run: npm install --ignore-scripts --no-fund --no-audit web-push@3.6.7
+      - name: Send one test
+        env:
+          PHONE_PUSH: ${{ secrets.SCREENX_PHONE_PUSH }}
+        run: |
+          node <<'JS'
+          const push = require('web-push');
+          async function send() {
+            const { publicKey, privateKey, subscription } = JSON.parse(process.env.PHONE_PUSH);
+            push.setVapidDetails('https://github.com/xnsbr1/gwanggyo-screenx-watch', publicKey, privateKey);
+            const result = await push.sendNotification(subscription, JSON.stringify({
+              day: '테스트 알림', times: ['푸시 연결 확인용 · 실제 예매 오픈 아님']
+            }), { TTL: 180, urgency: 'high' });
+            console.log('Push service accepted:', result.statusCode);
+          }
+          send().catch(error => { console.error('Push test failed:', error.statusCode || error.name); process.exitCode = 1; });
+          JS
