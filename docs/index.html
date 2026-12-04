@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101214">
+  <title>광교 SCREENX 예매 현황</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="venue">CGV 광교 <span>SCREENX</span></p>
+      <h1>어벤져스<span>둠스데이</span></h1>
+      <p class="intro">12월 20일부터의 추가 예매 현황</p>
+      <a class="button" href="https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943">CGV 예매</a>
+    </header>
+    <section aria-labelledby="schedule-title">
+      <div class="row">
+        <h2 id="schedule-title">확인된 관람일</h2>
+        <button type="button" id="refresh">새로고침</button>
+      </div>
+      <p id="message" role="status">공개 시간표를 불러오는 중이에요.</p>
+      <ul id="shows" aria-label="확인된 날짜와 회차"></ul>
+      <dl>
+        <dt>마지막 조회</dt><dd id="checked">—</dd>
+        <dt>출처 갱신</dt><dd id="source-time">—</dd>
+        <dt>시간표 범위</dt><dd id="coverage">—</dd>
+      </dl>
+      <p class="source">공개 시간표의 회차를 기준으로 표시해요. 실시간 좌석은 CGV에서 확인하세요.</p>
+      <a href="https://moviebara.com/cinema/cgv-gwanggyo">무비바라 공개 시간표</a>
+    </section>
+  </main>
+</body>
+</html>

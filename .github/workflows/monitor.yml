@@ -1,0 +1,29 @@
+name: SCREENX timetable
+on:
+  schedule:
+    - cron: '2-57/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screenx-timetable
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check public timetable
+        run: python3 monitor.py
+      - name: Save status
+        run: |
+          if git diff --quiet -- docs/status.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/status.json
+          git commit -m 'Update SCREENX timetable status'
+          git push
