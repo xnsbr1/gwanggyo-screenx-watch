@@ -35,9 +35,17 @@ function render(data) {
     seen.className = "source";
     seen.textContent = "처음 확인 " + format.format(new Date(entry.first_seen));
     const link = document.createElement("a");
-    link.href = "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943";
-    link.textContent = "CGV에서 회차 확인";
-    item.append(heading, times, seen, link);
+    link.href = entry.booking ?? "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943";
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "CGV 좌석표 열기";
+    const check = document.createElement("a");
+    check.href = "#seat-check";
+    check.textContent = "4연석 확인 도구";
+    const actions = document.createElement("div");
+    actions.className = "seat-actions";
+    actions.append(link, check);
+    item.append(heading, times, seen, actions);
     return item;
   }));
 }
@@ -63,3 +71,52 @@ async function loadStatus() {
 
 refresh.addEventListener("click", loadStatus);
 loadStatus();
+
+function findAdjacentSeats(input) {
+  const groups = [];
+  const rows = new Set();
+  for (const line of input.trim().split(/\r?\n/).filter((line) => line.trim())) {
+    const match = line.match(/^\s*([a-z]+)\s*:\s*(.+)$/i);
+    if (!match) throw new Error("좌석 열 이름과 빈 좌석 번호를 입력해 주세요. 예시 H: 4 5 6 7");
+    const [, name, blocks] = match;
+    const row = name.toUpperCase();
+    if (rows.has(row)) throw new Error(row + "열은 한 줄에 모아서 입력해 주세요.");
+    rows.add(row);
+    const seen = new Set();
+    for (const block of blocks.split("|")) {
+      const values = block.trim().split(/[\s,]+/);
+      if (values.some((value) => !/^\d{1,3}$/.test(value) || Number(value) < 1)) {
+        throw new Error(row + "열에서 좌석 번호를 확인해 주세요.");
+      }
+      const seats = values.map(Number).sort((a, b) => a - b);
+      for (const seat of seats) {
+        if (seen.has(seat)) throw new Error(row + "열에 같은 좌석 번호가 두 번 있어요.");
+        seen.add(seat);
+      }
+      for (let index = 0; index + 3 < seats.length; index++) {
+        if (seats[index + 3] - seats[index] === 3) {
+          groups.push(row + "열 " + seats[index] + "–" + seats[index + 3] + "번");
+        }
+      }
+    }
+  }
+  return groups;
+}
+
+byId("seat-input").addEventListener("input", () => {
+  byId("seat-result").textContent = "";
+});
+byId("seat-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const result = byId("seat-result");
+  const input = byId("seat-input").value.trim();
+  try {
+    if (!input) throw new Error("CGV 좌석표에 보이는 빈 좌석을 입력해 주세요.");
+    const groups = findAdjacentSeats(input);
+    result.textContent = groups.length
+      ? "입력한 좌석에서 찾은 4연석 · " + groups.join(", ")
+      : "입력한 좌석에서는 4연석을 찾지 못했어요.";
+  } catch (error) {
+    result.textContent = error.message;
+  }
+});

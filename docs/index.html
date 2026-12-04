@@ -31,6 +31,18 @@
       <p class="source">공개 시간표의 회차를 기준으로 표시해요. 실시간 좌석은 CGV에서 확인하세요.</p>
       <a href="https://moviebara.com/cinema/cgv-gwanggyo">무비바라 공개 시간표</a>
     </section>
+    <section id="seat-check" aria-labelledby="seat-title">
+      <h2 id="seat-title">청소년 4명 연석 확인</h2>
+      <p class="source">CGV에서 광교 SCREENX 회차와 청소년 4명을 선택하고, 좌석표에 보이는 빈 좌석 번호를 입력해 주세요.</p>
+      <a class="button" href="https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943" target="_blank" rel="noopener">CGV 좌석표 열기</a>
+      <form id="seat-form">
+        <label for="seat-input">줄별 빈 좌석</label>
+        <p id="seat-help" class="source">한 줄에 한 좌석 열을 입력하고, 통로 양쪽은 | 로 나눠 주세요. 예를 들어 H: 4 5 6 7 | 8 9처럼 입력해요.</p>
+        <textarea id="seat-input" rows="3" maxlength="2500" aria-describedby="seat-help" placeholder="H: 4 5 6 7 | 8 9&#10;J: 1 2 3 5" required></textarea>
+        <button type="submit">4연석 찾기</button>
+        <div id="seat-result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
   </main>
 </body>
 </html>

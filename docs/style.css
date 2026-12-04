@@ -21,3 +21,9 @@ li { margin-block: .7rem; padding: 1rem; background: #202226; border-left: 3px s
 li p { margin: .55rem 0; line-height: 1.5; }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: .45rem 1rem; border-top: 1px solid #404247; padding-top: 1rem; }
 dd { margin: 0; overflow-wrap: anywhere; }
+#seat-check { border-top: 1px solid #404247; padding-top: 1.5rem; }
+#seat-form { margin-top: 1.3rem; }
+#seat-form label { font-weight: 750; }
+#seat-form textarea { box-sizing: border-box; display: block; width: 100%; margin: .8rem 0; padding: .8rem; border: 1px solid #53565a; border-radius: .5rem; color: inherit; background: #202226; font: inherit; resize: vertical; }
+#seat-result { margin-top: .75rem; line-height: 1.5; overflow-wrap: anywhere; }
+.seat-actions { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
