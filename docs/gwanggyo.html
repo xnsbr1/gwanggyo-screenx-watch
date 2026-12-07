@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101214">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="phone.js" defer></script>
+  <title>광교 SCREENX 예매 현황</title>
+  <link rel="stylesheet" href="style.css?v=booking-status">
+  <script src="app.js?v=doomsday" defer></script>
+</head>
+<body>
+  <main>
+    <a href="./">← 영화 알림 홈</a>
+    <header>
+      <p class="venue">CGV 광교 <span>SCREENX</span></p>
+      <h1>어벤져스<span>둠스데이</span></h1>
+      <p class="intro">12월 20일부터의 추가 예매 현황</p>
+      <a class="button" href="https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&amp;siteNm=%EA%B4%91%EA%B5%90&amp;siteNo=0257">광교 · 둠스데이 예매</a>
+    </header>
+    <section aria-labelledby="schedule-title">
+      <div class="row">
+        <h2 id="schedule-title">추가 예매 오픈 여부</h2>
+        <button type="button" id="refresh">새로고침</button>
+      </div>
+      <p id="message" role="status">공개 시간표를 불러오는 중이에요.</p>
+      <ul id="shows" aria-label="확인된 날짜와 회차"></ul>
+      <details>
+        <summary>모니터링 설정과 휴대폰 알림</summary>
+        <label for="refresh-rate">사이트 자동 새로고침 주기</label>
+        <select id="refresh-rate">
+          <option value="1">1분</option>
+          <option value="5" selected>5분</option>
+          <option value="10">10분</option>
+          <option value="15">15분</option>
+          <option value="30">30분</option>
+          <option value="60">60분</option>
+        </select>
+        <p class="source">사이트를 열어 둔 기기의 설정이에요. 백그라운드 조회 주기는 GitHub 설정에서 변경할 수 있어요.</p>
+        <p><a href="https://github.com/xnsbr1/gwanggyo-screenx-watch/actions/workflows/monitor.yml">깃허브 백그라운드 조회 설정</a></p>
+        <p class="source">저장소 소유자 계정으로 로그인한 뒤 Run workflow → 백그라운드 조회 주기 (분)에서 원하는 값을 고르고 Run workflow를 눌러 저장하세요. 기본값은 5분이에요.</p>
+        <p><a href="https://chatgpt.com/schedules">휴대폰 알림 관리</a></p>
+        <p class="source">새 관람일 알림은 ChatGPT의 ‘광교 SCREENX 추가 예매’에서 보내요. iPhone에서 ChatGPT 푸시 알림을 허용해 주세요.</p>
+        <h3>사이트 직접 푸시 · 개인용</h3>
+        <p>아이폰 Safari의 공유 메뉴에서 홈 화면에 추가한 뒤, 홈 화면 아이콘으로 열어 주세요. 이 저장소는 휴대폰 한 대의 구독을 지원해요.</p>
+        <button id="push-setup" type="button">이 기기 알림 연결</button>
+        <p id="push-message" role="status"></p>
+        <button id="push-copy" type="button" hidden>비공개 연결값 복사</button>
+        <p><a href="https://github.com/xnsbr1/gwanggyo-screenx-watch/settings/secrets/actions/new" target="_blank" rel="noopener">GitHub에 비공개 연결값 저장</a></p>
+        <p class="source">복사한 값을 저장소 Secret인 SCREENX_PHONE_PUSH에 저장하면 연결돼요. 채팅이나 공개 파일에 붙여넣지 마세요. 새 날짜를 발견하면 잠금 화면에서도 알림을 받을 수 있어요.</p>
+      </details>
+      <dl>
+        <dt>마지막 조회</dt><dd id="checked">—</dd>
+        <dt>백그라운드 주기</dt><dd id="background-rate">—</dd>
+        <dt>출처 갱신</dt><dd id="source-time">—</dd>
+        <dt>시간표 범위</dt><dd id="coverage">—</dd>
+      </dl>
+      <p class="source">공개 시간표의 회차를 기준으로 표시해요. 실시간 좌석은 CGV에서 확인하세요.</p>
+      <a href="https://moviebara.com/cinema/cgv-gwanggyo">무비바라 공개 시간표</a>
+    </section>
+    <section id="seat-check" aria-labelledby="seat-title">
+      <h2 id="seat-title">청소년 4명 연석 확인</h2>
+      <p class="source">CGV에서 광교 SCREENX 회차와 청소년 4명을 선택하고, 좌석표에 보이는 빈 좌석 번호를 입력해 주세요.</p>
+      <a class="button" id="seat-booking" href="https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&amp;siteNm=%EA%B4%91%EA%B5%90&amp;siteNo=0257" target="_blank" rel="noopener">광교 · 둠스데이 좌석표 열기</a>
+      <form id="seat-form">
+        <label for="seat-round">확인할 관람일과 회차</label>
+        <select id="seat-round">
+          <option value="">직접 확인 · 저장 안 함</option>
+        </select>
+        <label for="seat-input">줄별 빈 좌석</label>
+        <p id="seat-help" class="source">한 줄에 한 좌석 열을 입력하고, 통로 양쪽은 | 로 나눠 주세요. 예를 들어 H: 4 5 6 7 | 8 9처럼 입력해요.</p>
+        <textarea id="seat-input" rows="3" maxlength="2500" aria-describedby="seat-help" placeholder="H: 4 5 6 7 | 8 9&#10;J: 1 2 3 5" required></textarea>
+        <div class="rating-fields">
+          <label for="preferred-row">선호 열 <input id="preferred-row" type="text" value="H" maxlength="2" pattern="[A-Za-z]{1,2}" required></label>
+          <label for="center-seat">화면 중앙 좌석 번호 <input id="center-seat" type="number" min="1" max="999" step=".5" placeholder="예 8.5"></label>
+        </div>
+        <p class="source">별점은 입력한 화면 중앙과 선호 열에 가까울수록 높아요. 중앙이 8번과 9번 사이면 8.5를 입력해요.</p>
+        <button type="submit">4연석과 별점 확인</button>
+        <div id="seat-result" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

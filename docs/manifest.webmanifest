@@ -1,1 +1,1 @@
-{"id":"./","name":"광교 SCREENX 예매 알림","short_name":"광교 SCREENX","start_url":"./","display":"standalone","background_color":"#101214","theme_color":"#101214"}
+{"id": "./", "name": "영화 예매 알림", "short_name": "영화 알림", "start_url": "./", "display": "standalone", "background_color": "#f7f5ef", "theme_color": "#f7f5ef"}

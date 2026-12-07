@@ -1,84 +1,37 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101214">
-  <link rel="manifest" href="manifest.webmanifest">
-  <script src="phone.js" defer></script>
-  <title>광교 SCREENX 예매 현황</title>
-  <link rel="stylesheet" href="style.css?v=booking-status">
-  <script src="app.js?v=doomsday" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ef">
+<title>영화 예매 알림</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="watch.css">
+<script defer src="watch.js"></script><script defer src="phone.js"></script>
 </head>
-<body>
-  <main>
-    <header>
-      <p class="venue">CGV 광교 <span>SCREENX</span></p>
-      <h1>어벤져스<span>둠스데이</span></h1>
-      <p class="intro">12월 20일부터의 추가 예매 현황</p>
-      <a class="button" href="https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&amp;siteNm=%EA%B4%91%EA%B5%90&amp;siteNo=0257">광교 · 둠스데이 예매</a>
-    </header>
-    <section aria-labelledby="schedule-title">
-      <div class="row">
-        <h2 id="schedule-title">추가 예매 오픈 여부</h2>
-        <button type="button" id="refresh">새로고침</button>
-      </div>
-      <p id="message" role="status">공개 시간표를 불러오는 중이에요.</p>
-      <ul id="shows" aria-label="확인된 날짜와 회차"></ul>
-      <details>
-        <summary>모니터링 설정과 휴대폰 알림</summary>
-        <label for="refresh-rate">사이트 자동 새로고침 주기</label>
-        <select id="refresh-rate">
-          <option value="1">1분</option>
-          <option value="5" selected>5분</option>
-          <option value="10">10분</option>
-          <option value="15">15분</option>
-          <option value="30">30분</option>
-          <option value="60">60분</option>
-        </select>
-        <p class="source">사이트를 열어 둔 기기의 설정이에요. 백그라운드 조회 주기는 GitHub 설정에서 변경할 수 있어요.</p>
-        <p><a href="https://github.com/xnsbr1/gwanggyo-screenx-watch/actions/workflows/monitor.yml">깃허브 백그라운드 조회 설정</a></p>
-        <p class="source">저장소 소유자 계정으로 로그인한 뒤 Run workflow → 백그라운드 조회 주기 (분)에서 원하는 값을 고르고 Run workflow를 눌러 저장하세요. 기본값은 5분이에요.</p>
-        <p><a href="https://chatgpt.com/schedules">휴대폰 알림 관리</a></p>
-        <p class="source">새 관람일 알림은 ChatGPT의 ‘광교 SCREENX 추가 예매’에서 보내요. iPhone에서 ChatGPT 푸시 알림을 허용해 주세요.</p>
-        <h3>사이트 직접 푸시 · 개인용</h3>
-        <p>아이폰 Safari의 공유 메뉴에서 홈 화면에 추가한 뒤, 홈 화면 아이콘으로 열어 주세요. 이 저장소는 휴대폰 한 대의 구독을 지원해요.</p>
-        <button id="push-setup" type="button">이 기기 알림 연결</button>
-        <p id="push-message" role="status"></p>
-        <button id="push-copy" type="button" hidden>비공개 연결값 복사</button>
-        <p><a href="https://github.com/xnsbr1/gwanggyo-screenx-watch/settings/secrets/actions/new" target="_blank" rel="noopener">GitHub에 비공개 연결값 저장</a></p>
-        <p class="source">복사한 값을 저장소 Secret인 SCREENX_PHONE_PUSH에 저장하면 연결돼요. 채팅이나 공개 파일에 붙여넣지 마세요. 새 날짜를 발견하면 잠금 화면에서도 알림을 받을 수 있어요.</p>
-      </details>
-      <dl>
-        <dt>마지막 조회</dt><dd id="checked">—</dd>
-        <dt>백그라운드 주기</dt><dd id="background-rate">—</dd>
-        <dt>출처 갱신</dt><dd id="source-time">—</dd>
-        <dt>시간표 범위</dt><dd id="coverage">—</dd>
-      </dl>
-      <p class="source">공개 시간표의 회차를 기준으로 표시해요. 실시간 좌석은 CGV에서 확인하세요.</p>
-      <a href="https://moviebara.com/cinema/cgv-gwanggyo">무비바라 공개 시간표</a>
-    </section>
-    <section id="seat-check" aria-labelledby="seat-title">
-      <h2 id="seat-title">청소년 4명 연석 확인</h2>
-      <p class="source">CGV에서 광교 SCREENX 회차와 청소년 4명을 선택하고, 좌석표에 보이는 빈 좌석 번호를 입력해 주세요.</p>
-      <a class="button" id="seat-booking" href="https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&amp;siteNm=%EA%B4%91%EA%B5%90&amp;siteNo=0257" target="_blank" rel="noopener">광교 · 둠스데이 좌석표 열기</a>
-      <form id="seat-form">
-        <label for="seat-round">확인할 관람일과 회차</label>
-        <select id="seat-round">
-          <option value="">직접 확인 · 저장 안 함</option>
-        </select>
-        <label for="seat-input">줄별 빈 좌석</label>
-        <p id="seat-help" class="source">한 줄에 한 좌석 열을 입력하고, 통로 양쪽은 | 로 나눠 주세요. 예를 들어 H: 4 5 6 7 | 8 9처럼 입력해요.</p>
-        <textarea id="seat-input" rows="3" maxlength="2500" aria-describedby="seat-help" placeholder="H: 4 5 6 7 | 8 9&#10;J: 1 2 3 5" required></textarea>
-        <div class="rating-fields">
-          <label for="preferred-row">선호 열 <input id="preferred-row" type="text" value="H" maxlength="2" pattern="[A-Za-z]{1,2}" required></label>
-          <label for="center-seat">화면 중앙 좌석 번호 <input id="center-seat" type="number" min="1" max="999" step=".5" placeholder="예 8.5"></label>
-        </div>
-        <p class="source">별점은 입력한 화면 중앙과 선호 열에 가까울수록 높아요. 중앙이 8번과 9번 사이면 8.5를 입력해요.</p>
-        <button type="submit">4연석과 별점 확인</button>
-        <div id="seat-result" role="status" aria-live="polite"></div>
-      </form>
-    </section>
-  </main>
-</body>
-</html>
+<body><main>
+<nav><a class="brand" href="./">◉ 영화 알림</a><a href="gwanggyo.html">광교 SCREENX ↗</a></nav>
+<header><h1>새 관람일 알림</h1><p>보고 싶은 영화와 극장을 고르면 새 관람일이 열릴 때 알려드려요.</p></header>
+<section><h2>알림 추가</h2>
+<form id="builder">
+<div class="columns">
+<div><label for="movie">영화 검색</label><input id="movie" type="search" placeholder="영화 제목 입력" autocomplete="off"><div class="options" id="movie-options"></div></div>
+<div><label for="cinema">영화관 검색</label><input id="cinema" type="search" placeholder="예: 광교, 수원, 롯데시네마" autocomplete="off"><div class="options" id="cinema-options"></div></div>
+</div>
+<div class="chips" id="brands" role="group" aria-label="영화관 브랜드"></div>
+<div class="columns"><label>상영 포맷<select id="format"><option>전체</option><option>ScreenX</option><option>IMAX</option><option>4DX</option><option>Dolby Cinema</option></select></label><label>관람 시작일<input type="date" id="start" required></label></div>
+<button class="primary" id="add" disabled>내 알림에 추가</button>
+<p id="search-status" role="status"></p>
+</form></section>
+<section id="watches"><div class="row"><h2>내 알림</h2><button id="refresh" class="quiet">지금 확인</button></div><div id="cards"></div><p id="checked" role="status"></p></section>
+<section><h2>휴대폰 알림 설정</h2>
+<label>조회 주기<select id="interval"><option value="5">5분</option><option value="10">10분</option><option value="15">15분</option><option value="30">30분</option><option value="60">60분</option></select></label>
+<label class="check"><input type="checkbox" id="legacy"> 기존 광교 둠스데이 SCREENX 푸시도 받기</label>
+<p id="sync-status" role="status"></p>
+<details><summary>백그라운드에 내 알림 목록 적용</summary>
+<p>이 저장소에 연결한 휴대폰 한 대로 보내요. 적용하면 서버의 알림 목록과 주기를 현재 목록으로 교체해요.</p>
+<label for="access">저장소 설정용 GitHub 토큰</label><input id="access" type="password" autocomplete="off" placeholder="이 저장소의 Variables 쓰기 권한">
+<p>이 탭에서 GitHub에만 전송해요. 토큰은 저장하지 않아요.</p>
+<button type="button" id="apply" class="primary">GitHub에 적용</button>
+<details><summary>토큰 없이 적용하는 방법</summary><p>아래 버튼으로 설정을 복사하고 GitHub 저장소 변수 <strong>MOVIE_WATCHES</strong>의 Value에 붙여넣어 저장하세요.</p>
+<button id="copy">알림 설정 복사</button> <a href="https://github.com/xnsbr1/gwanggyo-screenx-watch/settings/variables/actions" target="_blank" rel="noopener">저장소 변수 열기 ↗</a></details>
+<p id="apply-result" role="status"></p></details>
+<details><summary>이 기기 푸시 연결</summary><p>기존에 연결한 기기는 그대로 사용할 수 있어요. 처음이라면 iPhone의 Safari에서 홈 화면에 추가한 뒤 그 아이콘으로 여세요.</p><button id="push-setup">이 기기 알림 연결</button><p id="push-message" role="status"></p><button id="push-copy" hidden>비공개 연결값 복사</button> <a href="https://github.com/xnsbr1/gwanggyo-screenx-watch/settings/secrets/actions" target="_blank" rel="noopener">GitHub Secret 설정 ↗</a><p>비공개 연결값은 SCREENX_PHONE_PUSH에 저장하세요.</p></details>
+</section><footer><a href="https://moviebara.com">상영시간표 출처 · 무비바라 ↗</a></footer>
+</main></body></html>

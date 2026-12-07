@@ -2,7 +2,7 @@ name: SCREENX timetable
 on:
   push:
     branches: [main]
-    paths: ['monitor.py', 'notify.cjs', '.github/workflows/monitor.yml']
+    paths: ['monitor.py', 'notify.cjs', 'watch.py', '.github/workflows/monitor.yml']
   schedule:
     - cron: '2,7,12,17,22,27,32,37,42,47,52,57 * * * *'
   workflow_dispatch:
@@ -23,7 +23,9 @@ concurrency:
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 6
+    env:
+      MOVIE_WATCHES: ${{ vars.MOVIE_WATCHES }}
     steps:
       - uses: actions/checkout@v4
       - name: Check public timetable
@@ -37,6 +39,10 @@ jobs:
           else
             python3 monitor.py
           fi
+      - name: Check selected cinemas and movies
+        env:
+          PHONE_PUSH: ${{ secrets.SCREENX_PHONE_PUSH }}
+        run: python3 watch.py
       - name: Check for pending phone notifications
         id: pending
         env:
@@ -52,9 +58,10 @@ jobs:
       - name: Save status
         if: always()
         run: |
-          if git diff --quiet -- docs/status.json; then exit 0; fi
+          if git diff --quiet -- docs/status.json docs/catalog.json docs/watch-status.json; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/status.json
+          git add docs/status.json docs/catalog.json docs/watch-status.json
           git commit -m 'Update SCREENX timetable status'
+          git pull --rebase origin main
           git push
