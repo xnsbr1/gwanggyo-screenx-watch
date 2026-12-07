@@ -120,7 +120,7 @@ def get_screenings(cinema):
     raise ValueError("상영시간표 확인 불가")
 
 
-def matched(rows, rule, today):
+def matched(rows, rule, today, bookings=None):
     days = {}
     for row in rows:
         day = row["play_date"]
@@ -133,6 +133,11 @@ def matched(rows, rule, today):
         time = row.get("start_dt") or ""
         if re.fullmatch(r"[0-2]\d:[0-5]\d", time) and row.get("url"):
             days.setdefault(day, set()).add(time)
+            if bookings is not None:
+                booking = {"url": row["url"], "room": row.get("screen_name") or ""}
+                options = bookings.setdefault(day, {}).setdefault(time, [])
+                if booking not in options:
+                    options.append(booking)
     return {day: sorted(times) for day, times in sorted(days.items())}
 
 
@@ -198,7 +203,9 @@ def main():
             rows = results[rule["cinema"]]
             if rows is None:
                 raise ValueError("조회 오류")
-            observe(entry, matched(rows, rule, now.date()), checked)
+            bookings = {}
+            observe(entry, matched(rows, rule, now.date(), bookings), checked)
+            entry["bookings"] = bookings
         except (KeyError, ValueError, TypeError):
             entry["ok"] = False
         active[rule["id"]] = entry

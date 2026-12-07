@@ -118,10 +118,12 @@ $("interval").onchange = () => {config.interval = Number($("interval").value);fl
 $("legacy").onchange = () => {config.legacy = $("legacy").checked;flagChanged();};
 function render() {
   const cards = $("cards");
+  const expanded = new Set(Array.from(cards.querySelectorAll("details[open]"), item => item.id));
   cards.replaceChildren();
   if (!config.rules.length) cards.append(el("p","아직 추가한 알림이 없어요."));
   for (const rule of config.rules) {
     const card = el("article",undefined,"card");
+    card.id = "rule-" + rule.id;
     const heading = el("div",undefined,"row");
     const remove = el("button","삭제");
     remove.setAttribute("aria-label",rule.movieName+" "+rule.cinemaName+" 알림 삭제");
@@ -139,7 +141,20 @@ function render() {
     else {
       const days = Object.entries(current.current || {}).filter(([d])=>d>=today());
       if (!days.length) card.append(el("small","조건에 맞는 공개 회차를 아직 찾지 못했어요."));
-      for (const [day,times] of days) card.append(el("p",day+" · "+times.join(", ")));
+      for (const [day,times] of days.sort(([a],[b]) => a.localeCompare(b))) {
+        const section = el("details", undefined, "round-day");
+        section.id = "rule-" + rule.id + "-" + day;
+        section.open = expanded.has(section.id) || location.hash === "#" + section.id;
+        const label = new Intl.DateTimeFormat("ko-KR", {timeZone:"Asia/Seoul",month:"long",day:"numeric",weekday:"short"}).format(new Date(day+"T12:00:00+09:00"));
+        section.append(el("summary", label + " · " + times.length + "개 시간"));
+        const group = el("div", undefined, "rounds");
+        for (const time of times) {
+          const links = bookingLinks(current.bookings?.[day]?.[time], rule.cinemaName, time);
+          group.append(...(links.length ? links : [el("span",time)]));
+        }
+        section.append(group);
+        card.append(section);
+      }
       if (local?.newDays?.length) card.append(el("strong","새로 확인한 관람일 · "+local.newDays.join(", ")));
     }
     const link = el("a","지점 시간표 ↗");link.href="https://moviebara.com/cinema/"+encodeURIComponent(rule.cinema);
@@ -169,6 +184,7 @@ async function refresh() {
         const table=await tables.get(path);
         if (table.cinema.slug!==cinema.id || !table.screenings?.length) throw Error();
         const current={};
+        const bookings={};
         for (const row of table.screenings) {
           if (row.cinema_code!==table.cinema.cinema_code || String(row.movie_id)!==rule.movie ||
               row.play_date<rule.start || row.play_date<today() || !row.url ||
@@ -176,15 +192,18 @@ async function refresh() {
               (rule.format!=="전체" && norm(row.premium_format||"")!==norm(rule.format))) continue;
           const times=current[row.play_date]??=[];
           if (!times.includes(row.start_dt)) times.push(row.start_dt);
+          const byTime = bookings[row.play_date] ??= {};
+          const options = byTime[row.start_dt] ??= [];
+          if (!options.some(item => item.url === row.url)) options.push({url:row.url, room:row.screen_name || ""});
         }
         for (const times of Object.values(current)) times.sort();
         const added=Object.keys(current).filter(d=>!state.seen.includes(d));
         const newDays=state.initialized ? added : [];
-        state={seen:[...new Set([...state.seen,...added])],initialized:true,ok:true,current,newDays};
+        state={seen:[...new Set([...state.seen,...added])],initialized:true,ok:true,current,bookings,newDays};
         if (newDays.length && !server?.rules?.[rule.id] && "Notification" in window && Notification.permission==="granted") {
           const reg = await navigator.serviceWorker?.getRegistration();
           for (const day of newDays) await reg?.showNotification(rule.movieName+" · 새 관람일",{
-            body:rule.cinemaName+" · "+day+" · "+current[day].join(", "),tag:rule.id+"-"+day,data:{page:"./#watches"}
+            body:rule.cinemaName+" · "+day+" · "+current[day].join(", "),tag:rule.id+"-"+day,data:{page:"./#rule-"+rule.id+"-"+day}
           }).catch(()=>{});
         }
       } catch { state.ok=false; }

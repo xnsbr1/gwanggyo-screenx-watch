@@ -100,6 +100,11 @@ function render(data) {
         loadSeatRound();
       });
       line.append(check);
+      if (data.ok && current.has(day)) {
+        for (const booking of bookingLinks(entry.bookings?.[time], "CGV광교", time)) {
+          line.append(document.createTextNode(" · "), booking);
+        }
+      }
       if (record) {
         const checked = document.createElement("div");
         checked.className = "source";

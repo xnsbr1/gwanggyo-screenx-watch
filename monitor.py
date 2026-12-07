@@ -10,6 +10,8 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+from watch import Scripts, artifact, matched, public_json
+
 SOURCE = "https://moviebara.com/cinema/cgv-gwanggyo"
 BOOKING = "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943"
 START = date(2026, 12, 20)
@@ -85,6 +87,40 @@ def parse_schedule(html, today):
     return {day: sorted(times) for day, times in dates.items()}, sorted(set(coverage)), page.updated
 
 
+def full_schedule(table, today, updated):
+    if table.get("cinema", {}).get("cinema_code") != "0257":
+        raise ValueError("광교 지점 확인 실패")
+    rows = table.get("screenings")
+    if not rows or not all(row.get("cinema_code") == "0257" and row.get("cinema_name") == "CGV광교" for row in rows):
+        raise ValueError("광교 회차 확인 실패")
+    rule = {"movie": "284714", "format": "ScreenX", "start": START.isoformat()}
+    bookings = {}
+    dates = matched(rows, rule, today, bookings)
+    coverage = sorted({row["play_date"] for row in rows if row["play_date"] >= today.isoformat()})
+    return dates, coverage, updated, bookings
+
+
+def read_schedule(today, fixture):
+    if fixture is None:
+        try:
+            manifest = public_json("manifest.json")
+            table = artifact(manifest, "cinemas/0257.json")
+            stamps = manifest.get("source_updated_at")
+            stamp = stamps.get("screenings") if isinstance(stamps, dict) else stamps
+            updated = datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(SEOUL).strftime("%m월 %d일 %H:%M") if stamp else None
+            return full_schedule(table, today, updated)
+        except (KeyError, OSError, ValueError, TypeError):
+            pass
+    html = fixture.read_text() if fixture else fetch_html()
+    for kind, table in Scripts(html).values:
+        if kind == "cinema-timetable":
+            return full_schedule(table, today, None)
+    if fixture:
+        dates, coverage, updated = parse_schedule(html, today)
+        return dates, coverage, updated, None
+    raise ValueError("전체 관람일의 상세 회차를 확인할 수 없습니다.")
+
+
 def fetch_html():
     request = Request(SOURCE, headers={"User-Agent": "GwanggyoScreenXWatch/1.0"})
     with urlopen(request, timeout=25) as response:
@@ -115,27 +151,32 @@ def main():
     new_dates = []
     success = True
     try:
-        html = args.html.read_text() if args.html else fetch_html()
-        dates, coverage, updated = parse_schedule(html, now.date())
+        dates, coverage, updated, bookings = read_schedule(now.date(), args.html)
+        # A wider data source can include dates that were already on sale.
+        first_full = bookings is not None and not state.get("full_schedule_initialized")
         for day, times in dates.items():
             entry = state["dates"].get(day)
             if entry is None:
                 entry = {
                     "first_seen": checked,
-                    "baseline": not bool(state.get("last_success")),
+                    "baseline": not bool(state.get("last_success")) or first_full,
                 }
                 state["dates"][day] = entry
                 if not entry["baseline"]:
                     new_dates.append(day)
             entry["times"] = times
+            if bookings is not None:
+                entry["bookings"] = bookings[day]
             entry["booking"] = BOOKING + "&" + urlencode(
                 {"scnYmd": day.replace("-", ""), "siteNm": "광교", "siteNo": "0257"}
             )
+        if bookings is not None:
+            state["full_schedule_initialized"] = True
         state["last_success"] = checked
         state["source_updated"] = updated
         state["coverage"] = coverage
         state["current_dates"] = sorted(dates)
-    except (ValueError, OSError) as error:
+    except (ValueError, OSError, TypeError, KeyError) as error:
         print(f"공개 시간표 조회 실패: {error}", file=sys.stderr)
         success = False
     state["checked"] = checked
