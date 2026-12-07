@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-08T08:42:53+09:00",
+  "checked": "2026-12-08T08:58:23+09:00",
   "coverage": [
     "2026-12-08",
     "2026-12-09",
@@ -7,12 +7,543 @@
     "2026-12-11",
     "2026-12-12",
     "2026-12-13",
-    "2026-12-14"
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29"
   ],
-  "current_dates": [],
-  "dates": {},
+  "current_dates": [
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29"
+  ],
+  "dates": {
+    "2026-12-20": {
+      "baseline": true,
+      "booking": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261220&siteNm=%EA%B4%91%EA%B5%90&siteNo=0257",
+      "bookings": {
+        "08:30": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261220&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=1"
+          }
+        ],
+        "11:35": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261220&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=2"
+          }
+        ],
+        "14:40": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261220&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=3"
+          }
+        ],
+        "17:45": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261220&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=4"
+          }
+        ],
+        "20:50": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261220&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=5"
+          }
+        ],
+        "24:00": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261220&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=6"
+          }
+        ]
+      },
+      "first_seen": "2026-12-08T08:58:23+09:00",
+      "times": [
+        "08:30",
+        "11:35",
+        "14:40",
+        "17:45",
+        "20:50",
+        "24:00"
+      ]
+    },
+    "2026-12-21": {
+      "baseline": true,
+      "booking": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261221&siteNm=%EA%B4%91%EA%B5%90&siteNo=0257",
+      "bookings": {
+        "08:30": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261221&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=1"
+          }
+        ],
+        "11:35": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261221&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=2"
+          }
+        ],
+        "14:40": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261221&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=3"
+          }
+        ],
+        "17:45": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261221&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=4"
+          }
+        ],
+        "20:50": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261221&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=5"
+          }
+        ],
+        "24:00": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261221&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=6"
+          }
+        ]
+      },
+      "first_seen": "2026-12-08T08:58:23+09:00",
+      "times": [
+        "08:30",
+        "11:35",
+        "14:40",
+        "17:45",
+        "20:50",
+        "24:00"
+      ]
+    },
+    "2026-12-22": {
+      "baseline": true,
+      "booking": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261222&siteNm=%EA%B4%91%EA%B5%90&siteNo=0257",
+      "bookings": {
+        "08:30": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261222&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=1"
+          }
+        ],
+        "11:35": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261222&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=2"
+          }
+        ],
+        "17:45": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261222&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=4"
+          }
+        ],
+        "20:50": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261222&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=5"
+          }
+        ],
+        "24:00": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261222&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=6"
+          }
+        ]
+      },
+      "first_seen": "2026-12-08T08:58:23+09:00",
+      "times": [
+        "08:30",
+        "11:35",
+        "17:45",
+        "20:50",
+        "24:00"
+      ]
+    },
+    "2026-12-23": {
+      "baseline": true,
+      "booking": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261223&siteNm=%EA%B4%91%EA%B5%90&siteNo=0257",
+      "bookings": {
+        "08:30": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261223&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=1"
+          }
+        ],
+        "11:35": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261223&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=2"
+          }
+        ],
+        "14:40": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261223&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=3"
+          }
+        ],
+        "17:45": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261223&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=4"
+          }
+        ],
+        "20:50": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261223&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=5"
+          }
+        ],
+        "23:55": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261223&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=6"
+          }
+        ]
+      },
+      "first_seen": "2026-12-08T08:58:23+09:00",
+      "times": [
+        "08:30",
+        "11:35",
+        "14:40",
+        "17:45",
+        "20:50",
+        "23:55"
+      ]
+    },
+    "2026-12-24": {
+      "baseline": true,
+      "booking": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261224&siteNm=%EA%B4%91%EA%B5%90&siteNo=0257",
+      "bookings": {
+        "08:30": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261224&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=1"
+          }
+        ],
+        "11:35": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261224&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=2"
+          }
+        ],
+        "14:40": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261224&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=3"
+          }
+        ],
+        "17:45": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261224&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=4"
+          }
+        ],
+        "20:50": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261224&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=5"
+          }
+        ],
+        "23:55": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261224&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=6"
+          }
+        ]
+      },
+      "first_seen": "2026-12-08T08:58:23+09:00",
+      "times": [
+        "08:30",
+        "11:35",
+        "14:40",
+        "17:45",
+        "20:50",
+        "23:55"
+      ]
+    },
+    "2026-12-25": {
+      "baseline": true,
+      "booking": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261225&siteNm=%EA%B4%91%EA%B5%90&siteNo=0257",
+      "bookings": {
+        "08:30": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261225&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=1"
+          }
+        ],
+        "11:35": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261225&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=2"
+          }
+        ],
+        "14:40": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261225&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=3"
+          }
+        ],
+        "17:45": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261225&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=4"
+          }
+        ],
+        "20:50": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261225&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=5"
+          }
+        ],
+        "23:55": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261225&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=6"
+          }
+        ]
+      },
+      "first_seen": "2026-12-08T08:58:23+09:00",
+      "times": [
+        "08:30",
+        "11:35",
+        "14:40",
+        "17:45",
+        "20:50",
+        "23:55"
+      ]
+    },
+    "2026-12-26": {
+      "baseline": true,
+      "booking": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261226&siteNm=%EA%B4%91%EA%B5%90&siteNo=0257",
+      "bookings": {
+        "08:30": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261226&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=1"
+          }
+        ],
+        "11:35": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261226&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=2"
+          }
+        ],
+        "14:40": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261226&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=3"
+          }
+        ],
+        "17:45": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261226&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=4"
+          }
+        ],
+        "20:50": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261226&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=5"
+          }
+        ],
+        "23:55": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261226&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=6"
+          }
+        ]
+      },
+      "first_seen": "2026-12-08T08:58:23+09:00",
+      "times": [
+        "08:30",
+        "11:35",
+        "14:40",
+        "17:45",
+        "20:50",
+        "23:55"
+      ]
+    },
+    "2026-12-27": {
+      "baseline": true,
+      "booking": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261227&siteNm=%EA%B4%91%EA%B5%90&siteNo=0257",
+      "bookings": {
+        "08:30": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261227&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=1"
+          }
+        ],
+        "11:35": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261227&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=2"
+          }
+        ],
+        "14:40": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261227&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=3"
+          }
+        ],
+        "17:45": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261227&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=4"
+          }
+        ],
+        "20:50": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261227&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=5"
+          }
+        ],
+        "23:55": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261227&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=6"
+          }
+        ]
+      },
+      "first_seen": "2026-12-08T08:58:23+09:00",
+      "times": [
+        "08:30",
+        "11:35",
+        "14:40",
+        "17:45",
+        "20:50",
+        "23:55"
+      ]
+    },
+    "2026-12-28": {
+      "baseline": true,
+      "booking": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261228&siteNm=%EA%B4%91%EA%B5%90&siteNo=0257",
+      "bookings": {
+        "08:30": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261228&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=1"
+          }
+        ],
+        "11:35": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261228&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=2"
+          }
+        ],
+        "14:40": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261228&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=3"
+          }
+        ],
+        "17:45": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261228&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=4"
+          }
+        ],
+        "20:50": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261228&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=5"
+          }
+        ],
+        "23:55": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261228&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=6"
+          }
+        ]
+      },
+      "first_seen": "2026-12-08T08:58:23+09:00",
+      "times": [
+        "08:30",
+        "11:35",
+        "14:40",
+        "17:45",
+        "20:50",
+        "23:55"
+      ]
+    },
+    "2026-12-29": {
+      "baseline": true,
+      "booking": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261229&siteNm=%EA%B4%91%EA%B5%90&siteNo=0257",
+      "bookings": {
+        "08:30": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261229&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=1"
+          }
+        ],
+        "11:35": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261229&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=2"
+          }
+        ],
+        "14:40": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261229&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=3"
+          }
+        ],
+        "17:45": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261229&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=4"
+          }
+        ],
+        "20:50": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261229&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=5"
+          }
+        ],
+        "23:55": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261229&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=6"
+          }
+        ]
+      },
+      "first_seen": "2026-12-08T08:58:23+09:00",
+      "times": [
+        "08:30",
+        "11:35",
+        "14:40",
+        "17:45",
+        "20:50",
+        "23:55"
+      ]
+    }
+  },
+  "full_schedule_initialized": true,
   "interval_minutes": 5,
-  "last_success": "2026-12-08T08:42:53+09:00",
+  "last_success": "2026-12-08T08:58:23+09:00",
   "ok": true,
-  "source_updated": "12월 7일 23:55"
+  "source_updated": "12월 08일 08:30"
 }
