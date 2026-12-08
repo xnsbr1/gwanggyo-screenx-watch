@@ -31,7 +31,8 @@ h2 { font-size: 1.3rem; line-height: 1.3; letter-spacing: -.035em; }
 h3 { font-size: 1.05rem; overflow-wrap: anywhere; }
 p, footer, small { color: var(--muted); }
 p { margin-top: 8px; }
-p[role="status"]:empty, .chips:empty, .options:empty { display: none; }
+p[role="status"]:empty { margin: 0; }
+.chips:empty, .options:empty { display: none; }
 header p, .row > h2 { margin-bottom: 0; }
 
 section {
