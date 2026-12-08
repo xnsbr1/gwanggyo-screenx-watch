@@ -1,14 +1,25 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ef">
-<title>영화 예매 알림</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="watch.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#11101a">
+<title>영화 예매 알림</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="watch.css?v=cinema">
 <script defer src="booking.js"></script><script defer src="watch.js?v=rounds"></script><script defer src="phone.js"></script>
 </head>
 <body><main>
-<nav><a class="brand" href="./">◉ 영화 알림</a><a href="gwanggyo.html">광교 SCREENX ↗</a></nav>
-<header><h1>새 관람일 알림</h1><p>보고 싶은 영화와 극장을 고르면 새 관람일이 열릴 때 알려드려요.</p></header>
-<section><h2>알림 추가</h2>
+<nav aria-label="주 메뉴">
+  <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">▶</span> 영화 알림</a>
+  <a class="venue-link" href="gwanggyo.html">광교 SCREENX <span aria-hidden="true">↗</span></a>
+</nav>
+<header class="hero">
+  <div class="hero-copy">
+    <h1>보고 싶은 영화,<br><em>예매 열리면 바로.</em></h1>
+    <p>영화와 극장을 고르면 새 관람일이 열릴 때 알려드려요.</p>
+    <a href="#watches">내 알림 보기 <span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="ticket-art" aria-hidden="true"><div class="ticket ticket-back"></div><div class="ticket ticket-front"><span>▶</span></div></div>
+</header>
+<div class="dashboard">
+<section id="add-alert"><h2>알림 추가</h2>
 <form id="builder">
 <div class="columns">
 <div><label for="movie">영화 검색</label><input id="movie" type="search" placeholder="영화 제목 입력" autocomplete="off"><div class="options" id="movie-options"></div></div>
@@ -20,7 +31,8 @@
 <p id="search-status" role="status"></p>
 </form></section>
 <section id="watches"><div class="row"><h2>내 알림</h2><button id="refresh" class="quiet">지금 확인</button></div><div id="cards"></div><p id="checked" role="status"></p></section>
-<section><h2>휴대폰 알림 설정</h2>
+</div>
+<section id="phone-settings"><h2>휴대폰 알림 설정</h2>
 <label>조회 주기<select id="interval"><option value="5">5분</option><option value="10">10분</option><option value="15">15분</option><option value="30">30분</option><option value="60">60분</option></select></label>
 <label class="check"><input type="checkbox" id="legacy"> 기존 광교 둠스데이 SCREENX 푸시도 받기</label>
 <p id="sync-status" role="status"></p>
