@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-20T15:34:04+09:00",
+  "checked": "2026-12-20T21:49:35+09:00",
   "coverage": [
     "2026-12-20",
     "2026-12-21",
@@ -895,7 +895,7 @@
   },
   "full_schedule_initialized": true,
   "interval_minutes": 5,
-  "last_success": "2026-12-20T15:34:04+09:00",
+  "last_success": "2026-12-20T21:49:35+09:00",
   "ok": true,
-  "source_updated": "12월 20일 15:01"
+  "source_updated": "12월 20일 21:33"
 }
