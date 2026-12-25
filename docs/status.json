@@ -1,7 +1,6 @@
 {
-  "checked": "2026-12-25T23:19:48+09:00",
+  "checked": "2026-12-26T04:57:24+09:00",
   "coverage": [
-    "2026-12-25",
     "2026-12-26",
     "2026-12-27",
     "2026-12-28",
@@ -15,7 +14,6 @@
     "2027-01-05"
   ],
   "current_dates": [
-    "2026-12-25",
     "2026-12-26",
     "2026-12-27",
     "2026-12-28",
@@ -607,6 +605,12 @@
             "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261231&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=2"
           }
         ],
+        "14:40": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20261231&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=3"
+          }
+        ],
         "17:45": [
           {
             "room": "SCREENX관 (리클라이너)",
@@ -631,6 +635,7 @@
       "times": [
         "08:30",
         "11:35",
+        "14:40",
         "17:45",
         "20:50",
         "23:55"
@@ -885,7 +890,7 @@
   },
   "full_schedule_initialized": true,
   "interval_minutes": 5,
-  "last_success": "2026-12-25T23:19:48+09:00",
+  "last_success": "2026-12-26T04:57:24+09:00",
   "ok": true,
-  "source_updated": "12월 25일 23:00"
+  "source_updated": "12월 26일 03:21"
 }
