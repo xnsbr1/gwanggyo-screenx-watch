@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01T09:18:46+09:00",
+  "checked": "2027-01-01T16:17:09+09:00",
   "coverage": [
     "2027-01-01",
     "2027-01-02",
@@ -1029,7 +1029,7 @@
   },
   "full_schedule_initialized": true,
   "interval_minutes": 5,
-  "last_success": "2027-01-01T09:18:46+09:00",
+  "last_success": "2027-01-01T16:17:09+09:00",
   "ok": true,
-  "source_updated": "01월 01일 09:02"
+  "source_updated": "01월 01일 16:03"
 }
