@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-02T11:26:44+09:00",
+  "checked": "2027-01-02T18:28:52+09:00",
   "coverage": [
     "2027-01-02",
     "2027-01-03",
@@ -9,8 +9,7 @@
     "2027-01-07",
     "2027-01-08",
     "2027-01-09",
-    "2027-01-10",
-    "2027-01-12"
+    "2027-01-10"
   ],
   "current_dates": [
     "2027-01-02",
@@ -19,7 +18,9 @@
     "2027-01-05",
     "2027-01-06",
     "2027-01-07",
-    "2027-01-08"
+    "2027-01-08",
+    "2027-01-09",
+    "2027-01-10"
   ],
   "dates": {
     "2026-12-20": {
@@ -1023,11 +1024,66 @@
         "20:40",
         "23:45"
       ]
+    },
+    "2027-01-09": {
+      "baseline": false,
+      "booking": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20270109&siteNm=%EA%B4%91%EA%B5%90&siteNo=0257",
+      "bookings": {
+        "11:25": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20270109&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=2"
+          }
+        ],
+        "14:30": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20270109&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=3"
+          }
+        ],
+        "17:35": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20270109&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=4"
+          }
+        ],
+        "22:55": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20270109&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=6"
+          }
+        ]
+      },
+      "first_seen": "2027-01-02T18:28:52+09:00",
+      "times": [
+        "11:25",
+        "14:30",
+        "17:35",
+        "22:55"
+      ],
+      "push_sent": true
+    },
+    "2027-01-10": {
+      "baseline": false,
+      "booking": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20270110&siteNm=%EA%B4%91%EA%B5%90&siteNo=0257",
+      "bookings": {
+        "08:20": [
+          {
+            "room": "SCREENX관 (리클라이너)",
+            "url": "https://cgv.co.kr/cnm/movieBook/movie?movNo=30001943&scnYmd=20270110&siteNo=0257&siteNm=광교&scnsNo=004&scnSseq=1"
+          }
+        ]
+      },
+      "first_seen": "2027-01-02T18:28:52+09:00",
+      "times": [
+        "08:20"
+      ],
+      "push_sent": true
     }
   },
   "full_schedule_initialized": true,
   "interval_minutes": 5,
-  "last_success": "2027-01-02T11:26:44+09:00",
+  "last_success": "2027-01-02T18:28:52+09:00",
   "ok": true,
-  "source_updated": "01월 02일 11:02"
+  "source_updated": "01월 02일 18:00"
 }
